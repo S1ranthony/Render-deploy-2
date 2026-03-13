@@ -1,0 +1,603 @@
+/* src/components/VideoStream/VideoStream.module.css */
+.videoContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.videoElement {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.videoControls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 20px 15px 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.videoContainer:hover .videoControls {
+  opacity: 1;
+}
+
+/* Progress Bar */
+.progressBar {
+  position: relative;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  margin-bottom: 15px;
+  cursor: pointer;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBar:hover {
+  height: 6px;
+}
+
+.progressFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+/* Control Buttons */
+.controlButtons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 10px;
+}
+
+.controlButton {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.controlButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+/* Time Display */
+.timeDisplay {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 120px;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* Volume Control */
+.volumeControl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  min-width: 120px;
+}
+
+.volumeBar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.volumeBar:hover {
+  height: 6px;
+}
+
+.volumeFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #10b981;
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.volumeIcon {
+  font-size: 20px;
+  color: white;
+  width: 30px;
+  text-align: center;
+}
+
+/* Volume Slider */
+.volumeSlider {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  width: 100px;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 15px;
+  padding: 10px;
+  display: none;
+  z-index: 100;
+}
+
+.volumeControl:hover .volumeSlider {
+  display: block;
+}
+
+/* Playback Rate */
+.playbackRate {
+  margin-left: auto;
+}
+
+.playbackSelect {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.playbackSelect:focus {
+  border-color: #3b82f6;
+}
+
+.playbackSelect option {
+  background: #1f2937;
+  color: white;
+}
+
+/* Fullscreen Button */
+.fullscreenButton {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.fullscreenButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+/* Buffering Indicator */
+.bufferingIndicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Quality Selector */
+.qualitySelector {
+  position: absolute;
+  bottom: 80px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 150px;
+  z-index: 100;
+  display: none;
+}
+
+.qualitySelector.show {
+  display: block;
+}
+
+.qualityTitle {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.qualityOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qualityOption {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  text-align: left;
+}
+
+.qualityOption:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.qualityOption.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* Error Message */
+.errorMessage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 80%;
+}
+
+.errorMessage h3 {
+  color: #ef4444;
+  margin-bottom: 10px;
+}
+
+.retryButton {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.retryButton:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+/* Live Indicator */
+.liveIndicator {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #ef4444;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Viewer Count */
+.viewerCount {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Loading Overlay */
+.loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.loadingText {
+  color: white;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Theater Mode */
+.theaterMode {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* PiP Mode */
+.pipButton {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.pipButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+/* Subtitles */
+.subtitlesButton {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.subtitlesButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.subtitlesMenu {
+  position: absolute;
+  bottom: 80px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 180px;
+  z-index: 100;
+  display: none;
+}
+
+.subtitlesMenu.show {
+  display: block;
+}
+
+.subtitleOption {
+  padding: 8px 12px;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.subtitleOption:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.subtitleOption.active {
+  background: #3b82f6;
+}
+
+/* Keyboard Shortcuts Help */
+.shortcutsHelp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 15px;
+  padding: 30px;
+  color: white;
+  z-index: 1000;
+  min-width: 300px;
+  display: none;
+}
+
+.shortcutsHelp.show {
+  display: block;
+}
+
+.shortcutItem {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.shortcutKey {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .videoControls {
+    padding: 15px 10px 8px;
+  }
+  
+  .controlButtons {
+    gap: 10px;
+  }
+  
+  .controlButton {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+  
+  .timeDisplay {
+    font-size: 12px;
+    min-width: 100px;
+  }
+  
+  .volumeControl {
+    min-width: 80px;
+  }
+  
+  .volumeIcon {
+    font-size: 18px;
+    width: 25px;
+  }
+  
+  .fullscreenButton {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+  
+  .playbackSelect {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  
+  .liveIndicator {
+    top: 10px;
+    left: 10px;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  
+  .viewerCount {
+    top: 10px;
+    right: 10px;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .videoControls {
+    padding: 10px 5px 5px;
+  }
+  
+  .controlButtons {
+    gap: 5px;
+  }
+  
+  .controlButton {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+  
+  .timeDisplay {
+    font-size: 10px;
+    min-width: 80px;
+  }
+  
+  .volumeControl {
+    display: none;
+  }
+  
+  .playbackRate {
+    display: none;
+  }
+  
+  .fullscreenButton {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}
